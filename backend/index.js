@@ -4,7 +4,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 // Database setup
 const dbPath = path.resolve(__dirname, 'database.sqlite');
@@ -45,17 +45,8 @@ const db = new sqlite3.Database(dbPath, (err) => {
 app.use(cors());
 app.use(express.json());
 
-const dbPath = path.resolve(__dirname, 'paretobabbel.db');
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    console.error('Error connecting to SQLite:', err.message);
-  } else {
-    console.log('Connected to the SQLite database at', dbPath);
-  }
-});
-
-app.get('/api/test', (req, res) => {
-  res.json({ message: 'Backend is connected!' });
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Backend is connected!' });
 });
 
 app.listen(PORT, () => {
